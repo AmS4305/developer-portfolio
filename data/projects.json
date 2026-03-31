@@ -1,0 +1,78 @@
+{
+  "projects": [
+    {
+      "id": "self-healing-auditor",
+      "title": "Self-Healing Security Auditor",
+      "description": "AI-powered security vulnerability detection and automated remediation system using LangGraph's Reflection Pattern",
+      "longDescription": "Programmed an AI security auditor using LLaMA 3.1 70B via NVIDIA NIM APIs to detect SQL injection, XSS, and insecure patterns with CWE classifications. Implemented LangGraph multi-agent workflow: Auditor detects vulnerabilities, Fixer patches code, iterating up to 3 cycles until safe",
+      "technologies": ["Python", "LangGraph", "NVIDIA NIM", "FastAPI", "Pydantic", "Multi-Agent System"],
+      "category": "Generative AI",
+      "startDate": "2025-12",
+      "endDate": "2026-01",
+      "githubUrl": "https://github.com/AmS4305/self-healing-auditor",
+      "liveUrl": null,
+      "image": "assets/images/projects/self-healing-auditor.png",
+      "featured": true
+    },
+    {
+      "id": "legal-document-navigator",
+      "title": "Legal Document Navigator",
+      "description": "RAG-Powered Q&A System for legal document search using Sentence Transformers, ChromaDB, and LangChain",
+      "longDescription": "Built RAG system for legal document search using Sentence Transformers, ChromaDB, and LangChain with NVIDIA Llama 3.1 70B for grounded answers with source citations. Supports PDF, DOCX, and TXT document uploads.",
+      "technologies": ["Python", "RAG", "LangChain", "ChromaDB", "Sentence Transformers", "FastAPI", "NVIDIA Llama 3.1"],
+      "category": "NLP",
+      "startDate": "2025-08",
+      "endDate": "2025-09",
+      "githubUrl": "https://github.com/AmS4305/legal-document-navigator",
+      "liveUrl": null,
+      "image": "assets/images/projects/legal-document-navigator.png",
+      "featured": true
+    },
+    {
+      "id": "alzheimers-detection",
+      "title": "Alzheimer's Disease Detection",
+      "description": "Deep Learning and Ensemble Models for Alzheimer's Disease Detection using MRI images",
+      "longDescription": "Developed deep learning models for Alzheimer's disease detection from MRI scans with multi-class classification (MildDemented, ModerateDemented, NonDemented, VeryMildDemented). Published research at IEEE Conference.",
+      "technologies": ["Python", "Deep Learning", "CNN", "Transfer Learning", "Medical Imaging", "TensorFlow"],
+      "category": "Computer Vision",
+      "startDate": null,
+      "endDate": null,
+      "githubUrl": "https://github.com/AmS4305/alzheimers-detection",
+      "kaggleUrl": "https://www.kaggle.com/amish4305",
+      "liveUrl": null,
+      "image": "assets/images/projects/alzheimers-detection.png",
+      "featured": true
+    },
+    {
+      "id": "brain-tumor-detection",
+      "title": "Brain Tumor Detection",
+      "description": "Deep Learning and Ensemble Models for Brain Tumor Detection from MRI scans",
+      "longDescription": "Published research on brain tumor detection using deep learning and ensemble methods. Multi-class tumor classification with high accuracy using CNN architectures. Received IEEE Best Paper Award.",
+      "technologies": ["Python", "Deep Learning", "CNN", "Ensemble Methods", "Medical Imaging", "TensorFlow"],
+      "category": "Computer Vision",
+      "startDate": null,
+      "endDate": null,
+      "githubUrl": null,
+      "kaggleUrl": "https://www.kaggle.com/amish4305",
+      "paperUrl": "https://ieeexplore.ieee.org/document/10947808",
+      "liveUrl": null,
+      "image": "assets/images/projects/brain-tumor-detection.png",
+      "featured": true,
+      "publication": true
+    },
+    {
+      "id": "smartphone-recommendation",
+      "title": "Smartphone Recommendation System",
+      "description": "AI-powered Samsung smartphone price predictor and recommendation engine",
+      "longDescription": "Built ML-powered smartphone recommendation system with price prediction using GradientBoosting and cosine similarity-based recommendations. Trained on Flipkart Samsung phone data with KMeans clustering.",
+      "technologies": ["Python", "scikit-learn", "Streamlit", "KMeans", "GradientBoosting", "Machine Learning"],
+      "category": "Machine Learning",
+      "startDate": null,
+      "endDate": null,
+      "githubUrl": "https://github.com/AmS4305/smartphone-recommendation",
+      "liveUrl": "https://samsung-smartphone-recommendation-bbsqhtjniwz6nsthzel54v.streamlit.app/",
+      "image": "assets/images/projects/smartphone-recommendation.png",
+      "featured": false
+    }
+  ]
+}

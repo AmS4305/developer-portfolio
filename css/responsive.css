@@ -1,0 +1,631 @@
+/* =============================================================
+   responsive.css — Mobile-First Responsive Design
+   Breakpoints:
+     XS  (default)  : 0 – 575px
+     SM  576px+      : @media (min-width: 576px)
+     MD  768px+      : @media (min-width: 768px)
+     LG  992px+      : @media (min-width: 992px)
+     XL  1200px+     : @media (min-width: 1200px)
+   ============================================================= */
+
+/* =============================================================
+   BASE / EXTRA-SMALL  (0 – 575px)
+   Mobile-first defaults — single column, touch-friendly
+   ============================================================= */
+
+/* Container: tighter horizontal padding on small screens */
+.container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Section vertical rhythm — compact on mobile */
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.education-section,
+.publications-section,
+.contact-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Section titles — mobile size */
+.section-title {
+  font-size: 1.75rem;
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+
+/* Hamburger visible, menu hidden off-screen (handled in styles.css).
+   Ensure the toggle button meets the 44×44 px touch target. */
+.nav-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nav links inside the mobile drawer — large touch targets */
+.nav-menu .nav-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Hero ────────────────────────────────────────────────────── */
+
+.hero-content {
+  padding: 2rem 1rem;
+}
+
+.hero-name {
+  font-size: 2.25rem;
+  word-break: break-word;
+}
+
+.hero-title {
+  font-size: 1.1rem;
+}
+
+.hero-location {
+  font-size: 0.85rem;
+}
+
+/* Social icons — ensure 44×44 touch targets */
+.hero-social a {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* CTA buttons — full-width stack on XS */
+.hero-cta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.hero-cta .btn {
+  width: 100%;
+  text-align: center;
+  min-height: 44px;
+}
+
+/* ── About ───────────────────────────────────────────────────── */
+
+.about-content {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* Image column above text on mobile */
+.about-image-col {
+  order: -1;
+}
+
+.about-stats {
+  grid-template-columns: 1fr 1fr;
+}
+
+.profile-image-wrapper {
+  width: 160px;
+  height: 160px;
+}
+
+.profile-image-placeholder {
+  width: 140px;
+  height: 140px;
+}
+
+.profile-initials {
+  font-size: 2.5rem;
+}
+
+/* ── Skills ──────────────────────────────────────────────────── */
+
+.skills-grid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.skill-category {
+  padding: 1.25rem;
+}
+
+/* ── Experience / Timeline ───────────────────────────────────── */
+
+/* Collapse alternating layout to single left-aligned column on mobile only */
+@media (max-width: 767px) {
+  .timeline::before {
+    left: 16px;
+    transform: none;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 48px !important;
+    padding-right: 0 !important;
+    text-align: left !important;
+  }
+
+  .timeline-dot {
+    left: 7px !important;
+    right: auto !important;
+  }
+
+  .timeline-card-meta {
+    justify-content: flex-start !important;
+  }
+
+  .timeline-item--left .timeline-bullets {
+    text-align: left;
+  }
+}
+
+/* ── Projects ────────────────────────────────────────────────── */
+
+.projects-grid {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* Ensure project link buttons meet touch target */
+.project-link {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ── Education ───────────────────────────────────────────────── */
+
+.education-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+/* ── Publications ────────────────────────────────────────────── */
+
+.publications-grid {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.publication-card {
+  padding: 1.5rem 1.25rem;
+}
+
+/* ── Contact ─────────────────────────────────────────────────── */
+
+.contact-content {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Contact cards — ensure 44×44 touch target */
+.contact-item {
+  min-height: 44px;
+  padding: 1.25rem 0.75rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+
+/* All buttons meet 44×44 touch target on mobile */
+.btn {
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+
+.footer-content {
+  flex-direction: column;
+  text-align: center;
+  gap: 1rem;
+}
+
+/* Footer social links — touch targets */
+.footer-social a {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Back-to-top button */
+.back-to-top {
+  width: 44px;
+  height: 44px;
+  bottom: 1rem;
+  right: 1rem;
+}
+
+
+/* =============================================================
+   SMALL  (576px – 767px)
+   ============================================================= */
+@media (min-width: 576px) {
+
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* Hero */
+  .hero-name {
+    font-size: 2.75rem;
+  }
+
+  .hero-title {
+    font-size: 1.25rem;
+  }
+
+  /* CTA buttons side-by-side on SM */
+  .hero-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-cta .btn {
+    width: auto;
+  }
+
+  /* Skills — 2 columns on SM */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact — keep 2-col grid */
+  .contact-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+
+/* =============================================================
+   MEDIUM  (768px – 991px)  — Tablet
+   ============================================================= */
+@media (min-width: 768px) {
+
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Section vertical rhythm — moderate spacing */
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .projects-section,
+  .education-section,
+  .publications-section,
+  .contact-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 2.25rem;
+  }
+
+  /* Hero */
+  .hero-name {
+    font-size: 3rem;
+  }
+
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  /* About — still single column on tablet (stacked), but wider */
+  .about-content {
+    gap: 2.5rem;
+  }
+
+  .profile-image-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .profile-image-placeholder {
+    width: 180px;
+    height: 180px;
+  }
+
+  .profile-initials {
+    font-size: 3rem;
+  }
+
+  /* Skills — 2 columns on tablet */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Experience — restore alternating timeline on tablet */
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    width: 50%;
+  }
+
+  .timeline-item.timeline-item--left {
+    left: 0;
+    padding-left: 0 !important;
+    padding-right: calc(3rem + 12px) !important;
+    text-align: right !important;
+  }
+
+  .timeline-item.timeline-item--right {
+    left: 50%;
+    padding-left: calc(3rem + 12px) !important;
+    padding-right: 0 !important;
+    text-align: left !important;
+  }
+
+  .timeline-item--left .timeline-dot {
+    right: -9px !important;
+    left: auto !important;
+  }
+
+  .timeline-item--right .timeline-dot {
+    left: -9px !important;
+    right: auto !important;
+  }
+
+  .timeline-item--left .timeline-card-meta {
+    justify-content: flex-end !important;
+  }
+
+  .timeline-item--right .timeline-card-meta {
+    justify-content: flex-start !important;
+  }
+
+  /* Projects — 2 columns on tablet */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Publications — 2 columns on tablet */
+  .publications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact — 4 columns on tablet */
+  .contact-content {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Footer */
+  .footer-content {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+
+/* =============================================================
+   LARGE  (992px – 1199px)  — Desktop
+   ============================================================= */
+@media (min-width: 992px) {
+
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Section vertical rhythm — generous spacing */
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .projects-section,
+  .education-section,
+  .publications-section,
+  .contact-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  /* Section titles — full desktop size */
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  /* Hero */
+  .hero-name {
+    font-size: 3.5rem;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  /* About — two-column layout */
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Image column back to natural order */
+  .about-image-col {
+    order: 0;
+  }
+
+  .profile-image-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .profile-image-placeholder {
+    width: 200px;
+    height: 200px;
+  }
+
+  .profile-initials {
+    font-size: 3.5rem;
+  }
+
+  /* Skills — 3 columns on desktop */
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Projects — 3 columns on desktop */
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Contact — 4 columns */
+  .contact-content {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* =============================================================
+   EXTRA LARGE  (1200px+)
+   ============================================================= */
+@media (min-width: 1200px) {
+
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Section vertical rhythm — maximum spacing */
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .projects-section,
+  .education-section,
+  .publications-section,
+  .contact-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  /* Hero */
+  .hero-name {
+    font-size: 3.5rem;
+  }
+
+  /* About — wider gap */
+  .about-content {
+    gap: 5rem;
+  }
+
+  /* Skills — 3 columns with more breathing room */
+  .skills-grid {
+    gap: 2rem;
+  }
+
+  /* Projects — 3 columns with more breathing room */
+  .projects-grid {
+    gap: 2rem;
+  }
+}
+
+
+/* =============================================================
+   SMOOTH TRANSITIONS BETWEEN BREAKPOINTS  (Req 7.4)
+   Ensure layout-affecting properties transition gracefully.
+   ============================================================= */
+
+.container,
+.about-content,
+.skills-grid,
+.projects-grid,
+.contact-content,
+.publications-grid {
+  transition: gap 0.3s ease;
+}
+
+/* Section padding transitions */
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.education-section,
+.publications-section,
+.contact-section {
+  transition: padding 0.3s ease;
+}
+
+/* Typography transitions */
+.hero-name,
+.hero-title,
+.section-title {
+  transition: font-size 0.3s ease;
+}
+
+
+/* =============================================================
+   COLOR THEME CONSISTENCY ACROSS ALL DEVICES  (Req 7.5)
+   Reinforce blue/black theme variables are applied everywhere.
+   ============================================================= */
+
+/* Ensure dark sections keep their background on all viewports */
+.skills-section,
+.projects-section,
+.publications-section {
+  background-color: var(--color-deep-purple);
+}
+
+.about-section,
+.experience-section,
+.education-section,
+.contact-section {
+  background-color: var(--color-background);
+}
+
+.nav-container {
+  background-color: rgba(10, 25, 41, 0.95);
+}
+
+.footer {
+  background-color: var(--color-deep-purple);
+}
+
+
+/* =============================================================
+   ACCESSIBILITY: REDUCED MOTION
+   Already handled in animations.css; reinforce here for
+   layout transitions defined in this file.
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .about-content,
+  .skills-grid,
+  .projects-grid,
+  .contact-content,
+  .publications-grid,
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .projects-section,
+  .education-section,
+  .publications-section,
+  .contact-section,
+  .hero-name,
+  .hero-title,
+  .section-title {
+    transition: none;
+  }
+}
