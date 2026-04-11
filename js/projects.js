@@ -71,8 +71,8 @@ const CARD_ILLUSTRATIONS = {
     <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="g-genai" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0D0A1A"/>
-          <stop offset="100%" stop-color="#3B0764"/>
+          <stop offset="0%" stop-color="#110D1F"/>
+          <stop offset="100%" stop-color="#150A2E"/>
         </linearGradient>
         <filter id="glow-genai"><feGaussianBlur stdDeviation="3" result="blur"/>
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -80,69 +80,69 @@ const CARD_ILLUSTRATIONS = {
       </defs>
       <rect width="400" height="180" fill="url(#g-genai)"/>
       <!-- Brain outline -->
-      <ellipse cx="200" cy="90" rx="55" ry="45" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.5"/>
-      <ellipse cx="200" cy="90" rx="38" ry="30" fill="none" stroke="#A78BFA" stroke-width="1" opacity="0.4"/>
+      <ellipse cx="200" cy="90" rx="55" ry="45" fill="none" stroke="#6D28D9" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="200" cy="90" rx="38" ry="30" fill="none" stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
       <!-- Neural nodes -->
-      <circle cx="145" cy="70" r="5" fill="#C084FC" filter="url(#glow-genai)"/>
-      <circle cx="255" cy="70" r="5" fill="#C084FC" filter="url(#glow-genai)"/>
-      <circle cx="200" cy="55" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
-      <circle cx="200" cy="125" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
-      <circle cx="145" cy="110" r="5" fill="#C084FC" filter="url(#glow-genai)"/>
-      <circle cx="255" cy="110" r="5" fill="#C084FC" filter="url(#glow-genai)"/>
+      <circle cx="145" cy="70" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
+      <circle cx="255" cy="70" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
+      <circle cx="200" cy="55" r="5" fill="#8B5CF6" filter="url(#glow-genai)"/>
+      <circle cx="200" cy="125" r="5" fill="#8B5CF6" filter="url(#glow-genai)"/>
+      <circle cx="145" cy="110" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
+      <circle cx="255" cy="110" r="5" fill="#A78BFA" filter="url(#glow-genai)"/>
       <!-- Connections -->
-      <line x1="145" y1="70" x2="200" y2="55" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="255" y1="70" x2="200" y2="55" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="145" y1="70" x2="145" y2="110" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="255" y1="70" x2="255" y2="110" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="145" y1="110" x2="200" y2="125" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="255" y1="110" x2="200" y2="125" stroke="#7C3AED" stroke-width="1" opacity="0.7"/>
-      <line x1="145" y1="70" x2="255" y2="110" stroke="#C084FC" stroke-width="0.8" opacity="0.4"/>
-      <line x1="255" y1="70" x2="145" y2="110" stroke="#C084FC" stroke-width="0.8" opacity="0.4"/>
+      <line x1="145" y1="70" x2="200" y2="55" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="255" y1="70" x2="200" y2="55" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="145" y1="70" x2="145" y2="110" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="255" y1="70" x2="255" y2="110" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="145" y1="110" x2="200" y2="125" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="255" y1="110" x2="200" y2="125" stroke="#6D28D9" stroke-width="1" opacity="0.7"/>
+      <line x1="145" y1="70" x2="255" y2="110" stroke="#A78BFA" stroke-width="0.8" opacity="0.4"/>
+      <line x1="255" y1="70" x2="145" y2="110" stroke="#A78BFA" stroke-width="0.8" opacity="0.4"/>
       <!-- Floating code symbols -->
-      <text x="50" y="50" font-family="monospace" font-size="11" fill="#A78BFA" opacity="0.5">&lt;AI&gt;</text>
-      <text x="310" y="140" font-family="monospace" font-size="11" fill="#A78BFA" opacity="0.5">LLM</text>
-      <text x="60" y="140" font-family="monospace" font-size="10" fill="#C084FC" opacity="0.4">RAG</text>
-      <text x="300" y="50" font-family="monospace" font-size="10" fill="#C084FC" opacity="0.4">NIM</text>
+      <text x="50" y="50" font-family="monospace" font-size="11" fill="#8B5CF6" opacity="0.5">&lt;AI&gt;</text>
+      <text x="310" y="140" font-family="monospace" font-size="11" fill="#8B5CF6" opacity="0.5">LLM</text>
+      <text x="60" y="140" font-family="monospace" font-size="10" fill="#A78BFA" opacity="0.4">RAG</text>
+      <text x="300" y="50" font-family="monospace" font-size="10" fill="#A78BFA" opacity="0.4">NIM</text>
     </svg>`,
 
   "NLP": `
     <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="g-nlp" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0D0A1A"/>
-          <stop offset="100%" stop-color="#1E0A3C"/>
+          <stop offset="0%" stop-color="#110D1F"/>
+          <stop offset="100%" stop-color="#150A2E"/>
         </linearGradient>
       </defs>
       <rect width="400" height="180" fill="url(#g-nlp)"/>
       <!-- Document lines -->
-      <rect x="80" y="40" width="100" height="8" rx="4" fill="#7C3AED" opacity="0.6"/>
-      <rect x="80" y="56" width="80" height="6" rx="3" fill="#A78BFA" opacity="0.4"/>
-      <rect x="80" y="70" width="90" height="6" rx="3" fill="#A78BFA" opacity="0.4"/>
-      <rect x="80" y="84" width="70" height="6" rx="3" fill="#A78BFA" opacity="0.3"/>
-      <rect x="80" y="98" width="85" height="6" rx="3" fill="#A78BFA" opacity="0.4"/>
-      <rect x="80" y="112" width="60" height="6" rx="3" fill="#A78BFA" opacity="0.3"/>
+      <rect x="80" y="40" width="100" height="8" rx="4" fill="#6D28D9" opacity="0.6"/>
+      <rect x="80" y="56" width="80" height="6" rx="3" fill="#8B5CF6" opacity="0.4"/>
+      <rect x="80" y="70" width="90" height="6" rx="3" fill="#8B5CF6" opacity="0.4"/>
+      <rect x="80" y="84" width="70" height="6" rx="3" fill="#8B5CF6" opacity="0.3"/>
+      <rect x="80" y="98" width="85" height="6" rx="3" fill="#8B5CF6" opacity="0.4"/>
+      <rect x="80" y="112" width="60" height="6" rx="3" fill="#8B5CF6" opacity="0.3"/>
       <!-- Arrow -->
-      <path d="M200 90 L240 90" stroke="#C084FC" stroke-width="2" marker-end="url(#arr)"/>
+      <path d="M200 90 L240 90" stroke="#A78BFA" stroke-width="2" marker-end="url(#arr)"/>
       <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-        <path d="M0,0 L6,3 L0,6 Z" fill="#C084FC"/>
+        <path d="M0,0 L6,3 L0,6 Z" fill="#A78BFA"/>
       </marker></defs>
       <!-- Embedding vectors -->
-      <rect x="255" y="45" width="65" height="10" rx="3" fill="#7C3AED" opacity="0.7"/>
-      <rect x="255" y="62" width="50" height="10" rx="3" fill="#A78BFA" opacity="0.6"/>
-      <rect x="255" y="79" width="70" height="10" rx="3" fill="#C084FC" opacity="0.5"/>
-      <rect x="255" y="96" width="45" height="10" rx="3" fill="#7C3AED" opacity="0.7"/>
-      <rect x="255" y="113" width="60" height="10" rx="3" fill="#A78BFA" opacity="0.6"/>
+      <rect x="255" y="45" width="65" height="10" rx="3" fill="#6D28D9" opacity="0.7"/>
+      <rect x="255" y="62" width="50" height="10" rx="3" fill="#8B5CF6" opacity="0.6"/>
+      <rect x="255" y="79" width="70" height="10" rx="3" fill="#A78BFA" opacity="0.5"/>
+      <rect x="255" y="96" width="45" height="10" rx="3" fill="#6D28D9" opacity="0.7"/>
+      <rect x="255" y="113" width="60" height="10" rx="3" fill="#8B5CF6" opacity="0.6"/>
       <!-- Label -->
-      <text x="255" y="140" font-family="monospace" font-size="9" fill="#C084FC" opacity="0.6">embeddings</text>
-      <text x="80" y="140" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5">documents</text>
+      <text x="255" y="140" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.6">embeddings</text>
+      <text x="80" y="140" font-family="monospace" font-size="9" fill="#8B5CF6" opacity="0.5">documents</text>
     </svg>`,
 
   "Computer Vision": `
     <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="g-cv" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0D0A1A"/>
-          <stop offset="100%" stop-color="#2D0A4E"/>
+          <stop offset="0%" stop-color="#110D1F"/>
+          <stop offset="100%" stop-color="#1A0A35"/>
         </linearGradient>
         <filter id="glow-cv"><feGaussianBlur stdDeviation="4" result="blur"/>
           <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -150,58 +150,58 @@ const CARD_ILLUSTRATIONS = {
       </defs>
       <rect width="400" height="180" fill="url(#g-cv)"/>
       <!-- MRI scan frame -->
-      <rect x="130" y="25" width="140" height="130" rx="8" fill="none" stroke="#7C3AED" stroke-width="1.5" opacity="0.6"/>
+      <rect x="130" y="25" width="140" height="130" rx="8" fill="none" stroke="#6D28D9" stroke-width="1.5" opacity="0.6"/>
       <!-- Scan lines -->
-      <rect x="140" y="35" width="120" height="110" rx="4" fill="#0D0A1A" opacity="0.8"/>
+      <rect x="140" y="35" width="120" height="110" rx="4" fill="#110D1F" opacity="0.8"/>
       <!-- Brain silhouette (simplified) -->
-      <ellipse cx="200" cy="90" rx="42" ry="38" fill="#1A0A2E" stroke="#A78BFA" stroke-width="1" opacity="0.7"/>
+      <ellipse cx="200" cy="90" rx="42" ry="38" fill="#110D1F" stroke="#8B5CF6" stroke-width="1" opacity="0.7"/>
       <path d="M175 72 Q185 60 200 65 Q215 60 225 72 Q235 85 225 100 Q215 115 200 115 Q185 115 175 100 Q165 85 175 72Z"
-            fill="#2D1060" stroke="#C084FC" stroke-width="1" opacity="0.8"/>
+            fill="#1E0A3C" stroke="#A78BFA" stroke-width="1" opacity="0.8"/>
       <!-- Scan line animation hint -->
-      <line x1="140" y1="90" x2="260" y2="90" stroke="#C084FC" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 3"/>
+      <line x1="140" y1="90" x2="260" y2="90" stroke="#A78BFA" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 3"/>
       <!-- Corner brackets -->
-      <path d="M148 43 L148 35 L156 35" stroke="#C084FC" stroke-width="2" fill="none"/>
-      <path d="M244 43 L244 35 L236 35" stroke="#C084FC" stroke-width="2" fill="none"/>
-      <path d="M148 137 L148 145 L156 145" stroke="#C084FC" stroke-width="2" fill="none"/>
-      <path d="M244 137 L244 145 L236 145" stroke="#C084FC" stroke-width="2" fill="none"/>
+      <path d="M148 43 L148 35 L156 35" stroke="#A78BFA" stroke-width="2" fill="none"/>
+      <path d="M244 43 L244 35 L236 35" stroke="#A78BFA" stroke-width="2" fill="none"/>
+      <path d="M148 137 L148 145 L156 145" stroke="#A78BFA" stroke-width="2" fill="none"/>
+      <path d="M244 137 L244 145 L236 145" stroke="#A78BFA" stroke-width="2" fill="none"/>
       <!-- Labels -->
-      <text x="50" y="85" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5">CNN</text>
-      <text x="310" y="85" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5">98.2%</text>
+      <text x="50" y="85" font-family="monospace" font-size="9" fill="#8B5CF6" opacity="0.5">CNN</text>
+      <text x="310" y="85" font-family="monospace" font-size="9" fill="#8B5CF6" opacity="0.5">98.2%</text>
     </svg>`,
 
   "Machine Learning": `
     <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="g-ml" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#0D0A1A"/>
-          <stop offset="100%" stop-color="#1A0A2E"/>
+          <stop offset="0%" stop-color="#110D1F"/>
+          <stop offset="100%" stop-color="#110D1F"/>
         </linearGradient>
       </defs>
       <rect width="400" height="180" fill="url(#g-ml)"/>
       <!-- Scatter plot dots -->
-      <circle cx="100" cy="130" r="4" fill="#C084FC" opacity="0.8"/>
-      <circle cx="120" cy="110" r="4" fill="#C084FC" opacity="0.8"/>
-      <circle cx="140" cy="100" r="4" fill="#A78BFA" opacity="0.8"/>
-      <circle cx="155" cy="85"  r="4" fill="#A78BFA" opacity="0.8"/>
-      <circle cx="170" cy="75"  r="4" fill="#7C3AED" opacity="0.9"/>
-      <circle cx="190" cy="65"  r="4" fill="#7C3AED" opacity="0.9"/>
-      <circle cx="210" cy="55"  r="4" fill="#7C3AED" opacity="0.9"/>
-      <circle cx="230" cy="50"  r="4" fill="#A78BFA" opacity="0.8"/>
-      <circle cx="250" cy="45"  r="4" fill="#C084FC" opacity="0.8"/>
-      <circle cx="270" cy="40"  r="4" fill="#C084FC" opacity="0.8"/>
+      <circle cx="100" cy="130" r="4" fill="#A78BFA" opacity="0.8"/>
+      <circle cx="120" cy="110" r="4" fill="#A78BFA" opacity="0.8"/>
+      <circle cx="140" cy="100" r="4" fill="#8B5CF6" opacity="0.8"/>
+      <circle cx="155" cy="85"  r="4" fill="#8B5CF6" opacity="0.8"/>
+      <circle cx="170" cy="75"  r="4" fill="#6D28D9" opacity="0.9"/>
+      <circle cx="190" cy="65"  r="4" fill="#6D28D9" opacity="0.9"/>
+      <circle cx="210" cy="55"  r="4" fill="#6D28D9" opacity="0.9"/>
+      <circle cx="230" cy="50"  r="4" fill="#8B5CF6" opacity="0.8"/>
+      <circle cx="250" cy="45"  r="4" fill="#A78BFA" opacity="0.8"/>
+      <circle cx="270" cy="40"  r="4" fill="#A78BFA" opacity="0.8"/>
       <!-- Cluster 2 -->
-      <circle cx="110" cy="60"  r="3" fill="#C084FC" opacity="0.5"/>
-      <circle cx="130" cy="55"  r="3" fill="#C084FC" opacity="0.5"/>
-      <circle cx="150" cy="50"  r="3" fill="#A78BFA" opacity="0.5"/>
+      <circle cx="110" cy="60"  r="3" fill="#A78BFA" opacity="0.5"/>
+      <circle cx="130" cy="55"  r="3" fill="#A78BFA" opacity="0.5"/>
+      <circle cx="150" cy="50"  r="3" fill="#8B5CF6" opacity="0.5"/>
       <!-- Trend line -->
-      <line x1="90" y1="140" x2="290" y2="30" stroke="#7C3AED" stroke-width="2" opacity="0.6" stroke-dasharray="6 3"/>
+      <line x1="90" y1="140" x2="290" y2="30" stroke="#6D28D9" stroke-width="2" opacity="0.6" stroke-dasharray="6 3"/>
       <!-- Axes -->
-      <line x1="80" y1="145" x2="300" y2="145" stroke="#A78BFA" stroke-width="1" opacity="0.4"/>
-      <line x1="80" y1="145" x2="80"  y2="25"  stroke="#A78BFA" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="145" x2="300" y2="145" stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
+      <line x1="80" y1="145" x2="80"  y2="25"  stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
       <!-- Labels -->
-      <text x="290" y="158" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5">price</text>
-      <text x="30"  y="90"  font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5" transform="rotate(-90,30,90)">score</text>
-      <text x="150" y="170" font-family="monospace" font-size="9" fill="#C084FC" opacity="0.5">GradientBoosting</text>
+      <text x="290" y="158" font-family="monospace" font-size="9" fill="#8B5CF6" opacity="0.5">price</text>
+      <text x="30"  y="90"  font-family="monospace" font-size="9" fill="#8B5CF6" opacity="0.5" transform="rotate(-90,30,90)">score</text>
+      <text x="150" y="170" font-family="monospace" font-size="9" fill="#A78BFA" opacity="0.5">GradientBoosting</text>
     </svg>`
 };
 

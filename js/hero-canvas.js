@@ -17,10 +17,10 @@
   const SPEED        = 0.35;
 
   const COLORS = {
-    node:       'rgba(167, 139, 250, 0.75)',   // --color-light-purple
-    nodeGlow:   'rgba(192, 132, 252, 0.4)',    // --color-electric-violet
-    edge:       'rgba(124, 58, 237, ',         // --color-royal-purple (alpha appended)
-    pulse:      'rgba(192, 132, 252, 0.9)',
+    node:       'rgba(139, 92, 246, 0.75)',    // --color-light-purple  #8B5CF6
+    nodeGlow:   'rgba(167, 139, 250, 0.35)',   // --color-electric-violet #A78BFA
+    edge:       'rgba(109, 40, 217, ',         // --color-royal-purple #6D28D9 (alpha appended)
+    pulse:      'rgba(139, 92, 246, 0.9)',
   };
 
   // ── State ─────────────────────────────────────────────────────

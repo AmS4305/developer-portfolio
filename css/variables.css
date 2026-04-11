@@ -1,16 +1,16 @@
 /* CSS Custom Properties (Variables) */
 :root {
-  /* Primary Colors - Purple and Black Theme */
-  --color-deep-purple: #0D0A1A;
-  --color-royal-purple: #7C3AED;
-  --color-light-purple: #A78BFA;
-  --color-electric-violet: #C084FC;
+  /* Primary Colors - Dark Violet Theme */
+  --color-deep-purple: #110D1F;
+  --color-royal-purple: #6D28D9;
+  --color-light-purple: #8B5CF6;
+  --color-electric-violet: #A78BFA;
 
   /* Neutral Colors */
-  --color-black: #000000;
-  --color-dark-gray: #1E1E1E;
-  --color-medium-gray: #424242;
-  --color-light-gray: #E0E0E0;
+  --color-black: #0A0612;
+  --color-dark-gray: #1A1528;
+  --color-medium-gray: #4B4565;
+  --color-light-gray: #D4D0E8;
   --color-white: #FFFFFF;
 
   /* Accent Colors */
@@ -30,9 +30,9 @@
   --color-border: var(--color-medium-gray);
 
   /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #0D0A1A 0%, #7C3AED 100%);
-  --gradient-card-hover: linear-gradient(135deg, #7C3AED 0%, #C084FC 100%);
-  --gradient-button: linear-gradient(90deg, #7C3AED 0%, #C084FC 100%);
+  --gradient-hero: linear-gradient(135deg, #0A0612 0%, #6D28D9 100%);
+  --gradient-card-hover: linear-gradient(135deg, #6D28D9 0%, #A78BFA 100%);
+  --gradient-button: linear-gradient(90deg, #5B21B6 0%, #8B5CF6 100%);
 
   /* Typography - Font Families */
   --font-heading: 'Poppins', 'Segoe UI', sans-serif;
