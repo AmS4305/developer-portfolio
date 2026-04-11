@@ -1,137 +1,287 @@
 /**
  * hero-canvas.js
- * Animated neural-network / particle graph on the hero canvas.
- * Nodes drift slowly; edges appear when nodes are within CONNECTION_DIST.
- * Purple accent palette to match the portfolio theme.
+ * Neural network particle animation with 4-phase cycle:
+ *   FLOAT → ASSEMBLE → PULSE → DISPERSE → repeat
+ *
+ * Green colour palette for nodes/edges.
  */
 (function () {
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
-
   const ctx = canvas.getContext('2d');
 
-  // ── Config ────────────────────────────────────────────────────
-  const NODE_COUNT   = 55;
-  const CONNECTION_DIST = 140;
-  const NODE_RADIUS  = 2.2;
-  const SPEED        = 0.35;
+  // ── Respect reduced-motion preference ────────────────────────
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    canvas.style.display = 'none';
+    return;
+  }
 
-  const COLORS = {
-    node:       'rgba(139, 92, 246, 0.75)',    // --color-light-purple  #8B5CF6
-    nodeGlow:   'rgba(167, 139, 250, 0.35)',   // --color-electric-violet #A78BFA
-    edge:       'rgba(109, 40, 217, ',         // --color-royal-purple #6D28D9 (alpha appended)
-    pulse:      'rgba(139, 92, 246, 0.9)',
+  // ── Config ────────────────────────────────────────────────────
+  const NODE_COUNT      = 60;
+  const CONNECTION_DIST = 130;   // float-phase edge distance
+  const SPEED           = 0.4;
+  const LERP_SPEED      = 0.045; // how fast nodes move to target
+
+  // Phase durations (ms)
+  const DUR_FLOAT    = 4000;
+  const DUR_ASSEMBLE = 2200;
+  const DUR_PULSE    = 3200;
+  const DUR_DISPERSE = 1800;
+
+  // Neural-net layout
+  const LAYERS = [4, 6, 6, 5, 4]; // nodes per layer
+  const TOTAL_NET_NODES = LAYERS.reduce((a, b) => a + b, 0); // 25
+
+  // Green palette
+  const C = {
+    nodeFill:    'rgba( 74, 222, 128, 0.85)',  // #4ADE80 green-400
+    nodeGlow:    'rgba( 74, 222, 128, 0.30)',
+    edgeFloat:   'rgba( 34, 197,  94, ',       // green-500, alpha appended
+    edgeNet:     'rgba( 74, 222, 128, ',       // green-400, alpha appended
+    pulseEdge:   'rgba(187, 247, 208, ',       // green-200, alpha appended
+    pulseNode:   'rgba(240, 253, 244, 0.95)',  // near-white green
   };
 
   // ── State ─────────────────────────────────────────────────────
   let W, H, nodes, raf;
+  let phase = 'FLOAT';   // FLOAT | ASSEMBLE | PULSE | DISPERSE
+  let phaseStart = performance.now();
+  let pulseLayer = 0;
+  let pulseLayerStart = 0;
+  const PULSE_LAYER_DUR = DUR_PULSE / (LAYERS.length - 1);
 
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-
-  function makeNode() {
+  // ── Node factory ──────────────────────────────────────────────
+  function makeNode(i) {
     const angle = Math.random() * Math.PI * 2;
     return {
       x:  Math.random() * W,
       y:  Math.random() * H,
       vx: Math.cos(angle) * SPEED * (0.4 + Math.random() * 0.6),
       vy: Math.sin(angle) * SPEED * (0.4 + Math.random() * 0.6),
-      r:  NODE_RADIUS * (0.7 + Math.random() * 0.8),
-      pulse: Math.random() * Math.PI * 2,   // phase offset for glow pulse
+      r:  1.8 + Math.random() * 1.4,
+      pulse: Math.random() * Math.PI * 2,
+      // net assignment (first TOTAL_NET_NODES nodes get a layer slot)
+      layer: -1,
+      layerIdx: -1,
+      tx: 0, ty: 0,   // lerp target
+      // home position for disperse phase
+      hx: Math.random() * W,
+      hy: Math.random() * H,
     };
+  }
+
+  // ── Assign net positions ──────────────────────────────────────
+  function assignNetPositions() {
+    const padX = W * 0.15;
+    const padY = H * 0.15;
+    const netW  = W - padX * 2;
+    const netH  = H - padY * 2;
+    const layerGap = netW / (LAYERS.length - 1);
+
+    let ni = 0;
+    LAYERS.forEach((count, li) => {
+      const x = padX + li * layerGap;
+      for (let j = 0; j < count; j++) {
+        const y = padY + (j + 0.5) * (netH / count);
+        nodes[ni].layer    = li;
+        nodes[ni].layerIdx = j;
+        nodes[ni].tx = x;
+        nodes[ni].ty = y;
+        ni++;
+      }
+    });
+    // remaining nodes scatter off-screen edges (they float away)
+    for (let i = ni; i < nodes.length; i++) {
+      nodes[i].layer = -1;
+      nodes[i].tx = nodes[i].hx;
+      nodes[i].ty = nodes[i].hy;
+    }
+  }
+
+  // ── Init ──────────────────────────────────────────────────────
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
   }
 
   function init() {
     resize();
-    nodes = Array.from({ length: NODE_COUNT }, makeNode);
+    nodes = Array.from({ length: NODE_COUNT }, (_, i) => makeNode(i));
+    assignNetPositions();
+    phase = 'FLOAT';
+    phaseStart = performance.now();
   }
 
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // ── Update positions ────────────────────────────────────────
-    for (const n of nodes) {
-      n.x += n.vx;
-      n.y += n.vy;
-      n.pulse += 0.02;
-
-      // Soft bounce off edges
-      if (n.x < 0)  { n.x = 0;  n.vx *= -1; }
-      if (n.x > W)  { n.x = W;  n.vx *= -1; }
-      if (n.y < 0)  { n.y = 0;  n.vy *= -1; }
-      if (n.y > H)  { n.y = H;  n.vy *= -1; }
+  // ── Phase transitions ─────────────────────────────────────────
+  function nextPhase(now) {
+    if (phase === 'FLOAT' && now - phaseStart > DUR_FLOAT) {
+      phase = 'ASSEMBLE';
+      phaseStart = now;
+      assignNetPositions();
+    } else if (phase === 'ASSEMBLE' && now - phaseStart > DUR_ASSEMBLE) {
+      phase = 'PULSE';
+      phaseStart = now;
+      pulseLayer = 0;
+      pulseLayerStart = now;
+    } else if (phase === 'PULSE' && now - phaseStart > DUR_PULSE) {
+      phase = 'DISPERSE';
+      phaseStart = now;
+      // send net nodes back to their home scatter positions
+      nodes.forEach(n => { n.tx = n.hx; n.ty = n.hy; });
+    } else if (phase === 'DISPERSE' && now - phaseStart > DUR_DISPERSE) {
+      // refresh home positions and resume floating
+      nodes.forEach(n => {
+        n.hx = n.x; n.hy = n.y;
+        const angle = Math.random() * Math.PI * 2;
+        n.vx = Math.cos(angle) * SPEED * (0.4 + Math.random() * 0.6);
+        n.vy = Math.sin(angle) * SPEED * (0.4 + Math.random() * 0.6);
+      });
+      phase = 'FLOAT';
+      phaseStart = now;
     }
+  }
+
+  // ── Draw ──────────────────────────────────────────────────────
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    nextPhase(now);
+
+    // ── Update node positions ───────────────────────────────────
+    nodes.forEach(n => {
+      n.pulse += 0.018;
+
+      if (phase === 'FLOAT') {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0)  { n.x = 0;  n.vx *= -1; }
+        if (n.x > W)  { n.x = W;  n.vx *= -1; }
+        if (n.y < 0)  { n.y = 0;  n.vy *= -1; }
+        if (n.y > H)  { n.y = H;  n.vy *= -1; }
+      } else if (phase === 'ASSEMBLE' || phase === 'DISPERSE') {
+        n.x += (n.tx - n.x) * LERP_SPEED;
+        n.y += (n.ty - n.y) * LERP_SPEED;
+      }
+      // PULSE: nodes stay put (already lerped)
+    });
 
     // ── Draw edges ──────────────────────────────────────────────
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist > CONNECTION_DIST) continue;
-
-        const alpha = (1 - dist / CONNECTION_DIST) * 0.45;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = COLORS.edge + alpha + ')';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
+    if (phase === 'FLOAT' || phase === 'DISPERSE') {
+      // proximity edges while floating / dispersing
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > CONNECTION_DIST) continue;
+          const alpha = (1 - dist / CONNECTION_DIST) * 0.4;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = C.edgeFloat + alpha + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
       }
+    } else if (phase === 'ASSEMBLE') {
+      // draw net edges fading in as nodes approach targets
+      drawNetEdges(0.35);
+    } else if (phase === 'PULSE') {
+      // advance pulse layer
+      if (now - pulseLayerStart > PULSE_LAYER_DUR) {
+        pulseLayer++;
+        pulseLayerStart = now;
+        if (pulseLayer >= LAYERS.length - 1) pulseLayer = LAYERS.length - 2;
+      }
+      drawNetEdges(0.2);
+      drawPulseLayer(now);
     }
 
     // ── Draw nodes ──────────────────────────────────────────────
-    for (const n of nodes) {
-      const glowSize = n.r + 3 + Math.sin(n.pulse) * 2;
+    nodes.forEach(n => {
+      const isPulseNode = phase === 'PULSE' && n.layer !== -1 &&
+                          (n.layer === pulseLayer || n.layer === pulseLayer + 1);
+      const glowR = n.r + 2.5 + Math.sin(n.pulse) * 1.5;
 
-      // Outer glow
-      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, glowSize * 2.5);
-      grad.addColorStop(0, COLORS.nodeGlow);
+      // glow halo
+      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, glowR * 3);
+      grad.addColorStop(0, isPulseNode ? 'rgba(187,247,208,0.5)' : C.nodeGlow);
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.beginPath();
-      ctx.arc(n.x, n.y, glowSize * 2.5, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, glowR * 3, 0, Math.PI * 2);
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Core dot
+      // core dot
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = COLORS.node;
+      ctx.fillStyle = isPulseNode ? C.pulseNode : C.nodeFill;
       ctx.fill();
-    }
+    });
 
     raf = requestAnimationFrame(draw);
   }
 
+  // ── Net edge helpers ──────────────────────────────────────────
+  function drawNetEdges(baseAlpha) {
+    // draw edges between adjacent layers
+    for (let li = 0; li < LAYERS.length - 1; li++) {
+      const layerA = nodes.filter(n => n.layer === li);
+      const layerB = nodes.filter(n => n.layer === li + 1);
+      layerA.forEach(a => {
+        layerB.forEach(b => {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = C.edgeNet + baseAlpha + ')';
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        });
+      });
+    }
+  }
+
+  function drawPulseLayer(now) {
+    const elapsed = now - pulseLayerStart;
+    const t = Math.min(elapsed / PULSE_LAYER_DUR, 1); // 0→1 within layer duration
+
+    // bright flash fades out over the layer duration
+    const alpha = (1 - t) * 0.9;
+
+    const layerA = nodes.filter(n => n.layer === pulseLayer);
+    const layerB = nodes.filter(n => n.layer === pulseLayer + 1);
+
+    layerA.forEach(a => {
+      layerB.forEach(b => {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = C.pulseEdge + alpha + ')';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    });
+  }
+
   // ── Lifecycle ─────────────────────────────────────────────────
   init();
-  draw();
+  raf = requestAnimationFrame(draw);
 
-  // Resize handler — debounced
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       cancelAnimationFrame(raf);
       init();
-      draw();
+      raf = requestAnimationFrame(draw);
     }, 150);
   });
 
-  // Pause when tab is hidden to save CPU
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       cancelAnimationFrame(raf);
     } else {
-      draw();
+      phaseStart = performance.now(); // reset phase timer so it doesn't skip
+      raf = requestAnimationFrame(draw);
     }
   });
-
-  // Respect prefers-reduced-motion
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    cancelAnimationFrame(raf);
-    canvas.style.display = 'none';
-  }
 })();
