@@ -417,34 +417,66 @@ html {
     display: flex;
   }
 
+  /* Drop-down from the top instead of sliding in from the side */
   .nav-menu {
     position: fixed;
     top: 0;
-    right: -100%;
-    width: 70%;
-    max-width: 300px;
-    height: 100vh;
-    background: var(--gradient-hero);
+    margin-top: 58px;    /* pushes it below the navbar bar */
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 0;
+    overflow: hidden;
+    background: rgba(13, 10, 26, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: var(--spacing-2xl);
-    padding: var(--spacing-2xl);
-    transition: right var(--transition-slow);
-    box-shadow: var(--shadow-2xl);
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    transition: max-height 0.35s cubic-bezier(0.33, 1, 0.68, 1),
+                padding   0.35s cubic-bezier(0.33, 1, 0.68, 1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.15);
+    /* remove the old right-slide */
+    right: unset;
   }
 
   .nav-menu.active {
-    right: 0;
+    max-height: 480px;
+    padding: var(--spacing-sm) 0 var(--spacing-md);
+  }
+
+  /* Each link becomes a full-width tap target */
+  .nav-menu li {
+    width: 100%;
   }
 
   .nav-link {
-    font-size: 1.25rem;
-    padding: var(--spacing-md) 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.85rem var(--spacing-xl);
+    border-bottom: 1px solid rgba(167, 139, 250, 0.08);
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .nav-menu li:last-child .nav-link {
+    border-bottom: none;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--color-light-purple);
   }
 
   .nav-link::after {
-    bottom: -4px;
+    display: none;   /* underline indicator not needed in list layout */
   }
 }
 

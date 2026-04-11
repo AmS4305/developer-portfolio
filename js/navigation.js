@@ -123,7 +123,7 @@
     navToggle.classList.add('active');
     navMenu.classList.add('active');
     navToggle.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+    // Don't lock body scroll — dropdown doesn't need it
     document.addEventListener('keydown', trapFocus);
 
     // Move focus to first nav link
@@ -140,7 +140,6 @@
     navToggle.classList.remove('active');
     navMenu.classList.remove('active');
     navToggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
     document.removeEventListener('keydown', trapFocus);
   }
 
