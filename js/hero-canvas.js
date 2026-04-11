@@ -17,20 +17,20 @@
   }
 
   // ── Config ────────────────────────────────────────────────────
-  const NODE_COUNT      = 70;
+  const NODE_COUNT      = 60;
   const CONNECTION_DIST = 130;   // float-phase edge distance
   const SPEED           = 0.4;
-  const LERP_SPEED      = 0.022; // slower lerp → smoother assemble/disperse
+  const LERP_SPEED      = 0.045; // how fast nodes move to target
 
   // Phase durations (ms)
-  const DUR_FLOAT    = 4500;
-  const DUR_ASSEMBLE = 4000;  // slower assembly
-  const DUR_PULSE    = 3600;
-  const DUR_DISPERSE = 3500;  // slower disperse
+  const DUR_FLOAT    = 4000;
+  const DUR_ASSEMBLE = 2200;
+  const DUR_PULSE    = 3200;
+  const DUR_DISPERSE = 1800;
 
-  // Neural-net layout  4→7→6→5→4→3→2→1
-  const LAYERS = [4, 7, 6, 5, 4, 3, 2, 1];
-  const TOTAL_NET_NODES = LAYERS.reduce((a, b) => a + b, 0); // 32
+  // Neural-net layout
+  const LAYERS = [3, 6, 6, 5, 3]; // nodes per layer
+  const TOTAL_NET_NODES = LAYERS.reduce((a, b) => a + b, 0); // 23
 
   // Green palette
   const C = {
@@ -72,8 +72,8 @@
 
   // ── Assign net positions ──────────────────────────────────────
   function assignNetPositions() {
-    const padX = W * 0.08;
-    const padY = H * 0.12;
+    const padX = W * 0.15;
+    const padY = H * 0.15;
     const netW  = W - padX * 2;
     const netH  = H - padY * 2;
     const layerGap = netW / (LAYERS.length - 1);
